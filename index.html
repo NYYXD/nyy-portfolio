@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>NYY Portfolio</title>
+<style>
+  :root{--bg:#0f1117;--card:#171a21;--border:#262b36;--text:#e5e9f0;--sub:#8b93a7;--blue:#38bdf8;--green:#34d399;--red:#f87171}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,'Segoe UI','Noto Sans KR',sans-serif}
+  body{background:var(--bg);color:var(--text);min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:36px 20px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+  .desc{color:var(--sub);font-size:13px;margin-top:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  .card h3{color:var(--sub);font-size:13px;font-weight:600}
+  .card .val{font-size:24px;font-weight:700;margin-top:10px;color:var(--sub)}
+  .card .sub{font-size:12px;color:var(--sub);margin-top:8px;opacity:.7}
+  footer{margin-top:36px;color:var(--sub);font-size:12px;opacity:.7;text-align:center}
+  /* 비밀번호 게이트 */
+  #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99}
+  .gate-box{width:340px;max-width:90vw;text-align:center}
+  .gate-box .lock{font-size:40px}
+  .gate-box h2{font-size:18px;margin:14px 0 4px}
+  .gate-box p{color:var(--sub);font-size:12px;margin-bottom:18px}
+  .gate-box input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#11141b;color:var(--text);font-size:15px;outline:none}
+  .gate-box input:focus{border-color:var(--blue)}
+  .gate-box button{width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:var(--blue);color:#0b141c;font-weight:700;font-size:15px;cursor:pointer}
+  .gate-box .err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-box">
+    <div class="lock">🔒</div>
+    <h2>NYY Portfolio</h2>
+    <p>개인 자산 정보 · 비공개</p>
+    <input type="password" id="pwInput" placeholder="비밀번호" autocomplete="off">
+    <button onclick="tryLogin()">입장하기</button>
+    <div class="err" id="pwErr"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>💼 NYY 포트폴리오</h1>
+  <div class="desc" id="updated">데이터 연동 대기 중</div>
+
+  <div class="grid">
+    <div class="card"><h3>총 평가자산</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="card"><h3>국내 주식 평가금액</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="card"><h3>해외 주식 평가금액</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="card"><h3>예수금</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="card"><h3>평가손익</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="card"><h3>당일 손익</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+  </div>
+
+  <footer>🔒 개인 자산 정보 · 승인된 사용자만 접근 가능</footer>
+</div>
+
+<script>
+const PW_HASH = '51c816ccac08bf7d4c19d468c0a030e815841fb92968f5707dc0e2e9e8ba3935';
+
+async function sha256(s){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function tryLogin(){
+  const pw = document.getElementById('pwInput').value;
+  const h = await sha256(pw);
+  if(h === PW_HASH){
+    sessionStorage.setItem('nyy-pw-ok','1');
+    document.getElementById('gate').classList.add('hidden');
+  }else{
+    document.getElementById('pwErr').textContent = '비밀번호가 올바르지 않아요';
+  }
+}
+
+document.getElementById('pwInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter') tryLogin();
+});
+
+if(sessionStorage.getItem('nyy-pw-ok')==='1'){
+  document.getElementById('gate').classList.add('hidden');
+}
+</script>
+</body>
+</html>
