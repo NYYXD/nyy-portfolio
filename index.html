@@ -134,6 +134,7 @@ async function loadData(pw){
     render();
     document.getElementById('loading').classList.add('hidden');
     document.getElementById('content').classList.remove('hidden');
+    drawChart();  // 화면에 보인 후 폭 계산해서 다시 그림
     document.getElementById('gate').classList.add('hidden');
     return true;
   }catch(e){
@@ -191,7 +192,7 @@ function render(){
 let CH = [];
 function drawChart(){
   const cvs = document.getElementById('chart');
-  const W = cvs.parentElement.clientWidth - 4;
+  const W = Math.max(320, cvs.parentElement.clientWidth - 4);
   const H = 260;
   const dpr = window.devicePixelRatio || 1;
   cvs.width = W * dpr; cvs.height = H * dpr;
