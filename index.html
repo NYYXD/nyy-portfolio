@@ -6,19 +6,37 @@
 <meta name="robots" content="noindex, nofollow">
 <title>NYY Portfolio</title>
 <style>
-  :root{--bg:#0f1117;--card:#171a21;--border:#262b36;--text:#e5e9f0;--sub:#8b93a7;--blue:#38bdf8;--green:#34d399;--red:#f87171}
+  :root{--bg:#0f1117;--card:#171a21;--border:#262b36;--text:#e5e9f0;--sub:#8b93a7;--blue:#38bdf8;--green:#34d399;--red:#f87171;--minus:#60a5fa}
   *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,'Segoe UI','Noto Sans KR',sans-serif}
   body{background:var(--bg);color:var(--text);min-height:100vh}
   .wrap{max-width:1100px;margin:0 auto;padding:36px 20px}
   h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
   .desc{color:var(--sub);font-size:13px;margin-top:6px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
-  .card h3{color:var(--sub);font-size:13px;font-weight:600}
-  .card .val{font-size:24px;font-weight:700;margin-top:10px;color:var(--sub)}
-  .card .sub{font-size:12px;color:var(--sub);margin-top:8px;opacity:.7}
-  footer{margin-top:36px;color:var(--sub);font-size:12px;opacity:.7;text-align:center}
-  /* 비밀번호 게이트 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .card h3{color:var(--sub);font-size:12px;font-weight:600}
+  .card .val{font-size:22px;font-weight:700;margin-top:8px}
+  .card .val.red{color:var(--red)}.card .val.blue{color:var(--minus)}
+  .dep{margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+  .dep h3{color:var(--sub);font-size:12px;margin-bottom:10px}
+  .dep-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .dep-chip{background:#11141b;border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px}
+  .dep-chip b{font-weight:700}
+  .tbl-wrap{margin-top:16px;overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+  th{color:var(--sub);font-weight:600;font-size:12px;text-align:right;padding:12px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+  th:nth-child(1),th:nth-child(2),th:nth-child(3){text-align:left}
+  td{padding:11px 10px;border-bottom:1px solid #1e232d;text-align:right;white-space:nowrap}
+  td:nth-child(1),td:nth-child(2),td:nth-child(3){text-align:left}
+  tr:last-child td{border-bottom:none}
+  tr.sum td{border-top:1px solid var(--border);color:var(--sub);font-weight:700;background:#141821}
+  .natn{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+  .natn.kr{background:#3b1d1d;color:#f87171}.natn.us{background:#1d2a3b;color:#60a5fa}
+  .rt-pos{color:var(--red)}.rt-neg{color:var(--minus)}
+  .code{color:var(--sub);font-size:12px}
+  .wbar{display:inline-block;width:46px;height:5px;background:#22262f;border-radius:3px;vertical-align:middle;margin-left:6px;position:relative}
+  .wbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:3px}
+  footer{margin-top:24px;color:var(--sub);font-size:12px;opacity:.7;text-align:center;line-height:1.7}
   #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99}
   .gate-box{width:340px;max-width:90vw;text-align:center}
   .gate-box .lock{font-size:40px}
@@ -28,6 +46,9 @@
   .gate-box input:focus{border-color:var(--blue)}
   .gate-box button{width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:var(--blue);color:#0b141c;font-weight:700;font-size:15px;cursor:pointer}
   .gate-box .err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
+  .loading{display:flex;flex-direction:column;align-items:center;padding:80px 0;color:var(--sub)}
+  .spin{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;margin-bottom:14px}
+  @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none !important}
 </style>
 </head>
@@ -43,48 +64,145 @@
   </div>
 </div>
 
-<div class="wrap">
-  <h1>💼 NYY 포트폴리오</h1>
-  <div class="desc" id="updated">데이터 연동 대기 중</div>
+<div class="wrap" id="main">
+  <div id="content" class="hidden">
+    <h1>💼 NYY 포트폴리오</h1>
+    <div class="desc" id="updated"></div>
 
-  <div class="grid">
-    <div class="card"><h3>총 평가자산</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
-    <div class="card"><h3>국내 주식 평가금액</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
-    <div class="card"><h3>해외 주식 평가금액</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
-    <div class="card"><h3>예수금</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
-    <div class="card"><h3>평가손익</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
-    <div class="card"><h3>당일 손익</h3><div class="val">—</div><div class="sub">데이터 연동 대기</div></div>
+    <div class="cards">
+      <div class="card"><h3>총 자산</h3><div class="val" id="t-total">—</div></div>
+      <div class="card"><h3>주식 평가금액</h3><div class="val" id="t-stocks">—</div></div>
+      <div class="card"><h3>예수금</h3><div class="val" id="t-dep">—</div></div>
+      <div class="card"><h3>평가손익</h3><div class="val" id="t-pfls">—</div></div>
+    </div>
+
+    <div class="dep">
+      <h3>💵 예수금 (통화별)</h3>
+      <div class="dep-chips" id="depChips"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>구분</th><th>종목</th><th>종목코드</th><th>수량</th>
+          <th>매수가</th><th>현재가</th><th>평가금액</th><th>수익률</th><th>손익</th><th>비중</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <footer id="foot"></footer>
   </div>
-
-  <footer>🔒 개인 자산 정보 · 승인된 사용자만 접근 가능</footer>
+  <div id="loading" class="loading hidden"><div class="spin"></div>복호화 중...</div>
 </div>
 
 <script>
 const PW_HASH = 'cad133fb715948ac4930ee4c19bd5e0e146cd212c43c5db752befa4cc1f5e34d';
+let DATA = null;
 
 async function sha256(s){
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+function b2u(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); }
+const krw = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const usd = n => '$' + (n >= 100 ? Math.round(n).toLocaleString() : n.toFixed(2));
+
+async function loadData(pw){
+  document.getElementById('loading').classList.remove('hidden');
+  document.getElementById('content').classList.add('hidden');
+  try{
+    const enc = await (await fetch('data.enc?t=' + Date.now())).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      {name:'PBKDF2', salt:b2u(enc.salt), iterations:100000, hash:'SHA-256'},
+      base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b2u(enc.iv)}, key, b2u(enc.ct));
+    DATA = JSON.parse(new TextDecoder().decode(pt));
+    render();
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('content').classList.remove('hidden');
+    document.getElementById('gate').classList.add('hidden');
+    return true;
+  }catch(e){
+    document.getElementById('loading').classList.add('hidden');
+    return false;
+  }
+}
+
+function render(){
+  const t = DATA.totals;
+  document.getElementById('updated').textContent = '기준: ' + DATA.updated + ' · 환율 USD/KRW ' + DATA.exrate.toLocaleString() + ' (KIS)';
+  document.getElementById('t-total').textContent = krw(t.total);
+  document.getElementById('t-stocks').textContent = krw(t.stocks);
+  document.getElementById('t-dep').textContent = krw(t.deposit);
+  const pf = document.getElementById('t-pfls');
+  pf.textContent = (t.pfls >= 0 ? '+' : '') + krw(t.pfls);
+  pf.className = 'val ' + (t.pfls >= 0 ? 'red' : 'blue');
+
+  const chips = (DATA.deposits || []).map(d =>
+    `<span class="dep-chip"><b>${d.cur}</b> ${d.cur==='KRW' ? Math.round(d.amt).toLocaleString() + '원' : d.amt.toLocaleString() + ' ' + d.cur}</span>`).join('');
+  document.getElementById('depChips').innerHTML = chips || '<span class="dep-chip">—</span>';
+
+  let rows = DATA.stocks.map(s => {
+    const isKr = s.unit === 'KRW';
+    const avg = isKr ? Math.round(s.avg).toLocaleString() : '$' + s.avg.toFixed(2);
+    const cur = isKr ? Math.round(s.cur).toLocaleString() : '$' + s.cur.toFixed(2);
+    const rtCls = s.rt >= 0 ? 'rt-pos' : 'rt-neg';
+    const pfls = (s.pfls >= 0 ? '+' : '') + krw(s.pfls);
+    return `<tr>
+      <td><span class="natn ${isKr?'kr':'us'}">${s.nation}</span></td>
+      <td>${s.name}</td>
+      <td class="code">${s.code}</td>
+      <td>${s.qty.toLocaleString()}</td>
+      <td>${avg}</td><td>${cur}</td>
+      <td>${krw(s.eval)}</td>
+      <td class="${rtCls}">${(s.rt>=0?'+':'') + s.rt.toFixed(2)}%</td>
+      <td class="${rtCls}">${pfls}</td>
+      <td>${s.weight.toFixed(1)}%<span class="wbar"><i style="width:${Math.min(100, s.weight*2)}%"></i></span></td>
+    </tr>`;
+  });
+  const totRt = (t.stocks - t.stocks + t.pfls);
+  rows.push(`<tr class="sum">
+    <td colspan="6">합계 (${DATA.stocks.length}종목)</td>
+    <td>${krw(t.stocks)}</td>
+    <td class="${t.pfls>=0?'rt-pos':'rt-neg'}">${t.pfls>=0?'+':''}${(t.pfls/(t.stocks-t.pfls)*100).toFixed(2)}%</td>
+    <td class="${t.pfls>=0?'rt-pos':'rt-neg'}">${(t.pfls>=0?'+':'')+krw(t.pfls)}</td>
+    <td>100%</td>
+  </tr>`);
+  document.getElementById('tbody').innerHTML = rows.join('');
+  document.getElementById('foot').innerHTML = '🔒 암호화된 개인 데이터 · 비밀번호로 복호화됨<br>데이터: KIS API (국내 잔고 + 해외 현재잔고평가 CTRP6504R)';
+}
 
 async function tryLogin(){
   const pw = document.getElementById('pwInput').value;
   const h = await sha256(pw);
-  if(h === PW_HASH){
-    sessionStorage.setItem('nyy-pw-ok','1');
-    document.getElementById('gate').classList.add('hidden');
-  }else{
+  if(h !== PW_HASH){
     document.getElementById('pwErr').textContent = '비밀번호가 올바르지 않아요';
+    return;
   }
+  document.getElementById('pwErr').textContent = '';
+  const ok = await loadData(pw);
+  if(!ok){
+    document.getElementById('pwErr').textContent = '데이터 복호화 실패';
+    return;
+  }
+  sessionStorage.setItem('nyy-pw', pw);
 }
 
 document.getElementById('pwInput').addEventListener('keydown', e=>{
   if(e.key==='Enter') tryLogin();
 });
 
-if(sessionStorage.getItem('nyy-pw-ok')==='1'){
-  document.getElementById('gate').classList.add('hidden');
-}
+(async function(){
+  const saved = sessionStorage.getItem('nyy-pw');
+  if(saved){
+    const ok = await loadData(saved);
+    if(ok) return;
+    sessionStorage.removeItem('nyy-pw');
+  }
+  document.getElementById('gate').classList.remove('hidden');
+})();
 </script>
 </body>
 </html>
